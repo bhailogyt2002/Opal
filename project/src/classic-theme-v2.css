@@ -1,0 +1,250 @@
+/* ===== AURASTONE: Classic (dark glass) theme v2 =====
+   Sirf html[data-theme="classic"] par chalta hai. 3D Clay untouched.
+   Pages: Dashboard, Employees, Attendance, Projects, Payments, Stock, etc. */
+
+html[data-theme="classic"] {
+  --c-bg1: #0B1220;
+  --c-bg2: #111A2E;
+  --c-glass: rgba(255, 255, 255, 0.05);
+  --c-glass2: rgba(255, 255, 255, 0.08);
+  --c-border: rgba(255, 255, 255, 0.10);
+  --c-text: #FFFFFF;
+  --c-text2: rgba(255, 255, 255, 0.65);
+  --c-gold: #F5A623;
+  --c-gold2: #FFB703;
+  --c-green: #34D399;
+  --c-blue: #4DA3FF;
+  --c-red: #F87171;
+  --c-radius: 24px;
+  color-scheme: dark;
+}
+
+/* ---------- Background (clay ka gradient/grid hatao) ---------- */
+html[data-theme="classic"] body {
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  color: var(--c-text);
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(77,163,255,.14), transparent 60%),
+    radial-gradient(700px 400px at 100% 100%, rgba(245,166,35,.08), transparent 60%),
+    linear-gradient(160deg, var(--c-bg1), var(--c-bg2)) !important;
+  background-attachment: fixed !important;
+}
+html[data-theme="classic"] #root > div,
+html[data-theme="classic"] main { background: transparent !important; background-image: none !important; }
+
+/* ---------- Glass surfaces ---------- */
+/* NOTE: no [class*="modal"] here. That selector also matched the six
+   .modal-* shell classes AND <body class="modal-open">, which repainted
+   the page body with translucent glass whenever a dialog opened. Modal
+   surfaces are defined explicitly in index.css instead. */
+html[data-theme="classic"] aside,
+html[data-theme="classic"] header,
+html[data-theme="classic"] [class*="card"],
+html[data-theme="classic"] [class*="Card"],
+html[data-theme="classic"] [class*="panel"],
+html[data-theme="classic"] [class*="rounded-2xl"],
+html[data-theme="classic"] [class*="rounded-3xl"],
+html[data-theme="classic"] table {
+  background: var(--c-glass) !important;
+  border: 1px solid var(--c-border) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  color: var(--c-text);
+}
+html[data-theme="classic"] aside { border-radius: 0 var(--c-radius) var(--c-radius) 0; }
+html[data-theme="classic"] [class*="card"],
+html[data-theme="classic"] [class*="Card"] { border-radius: var(--c-radius) !important; transition: transform .2s ease; }
+html[data-theme="classic"] [class*="card"]:hover,
+html[data-theme="classic"] [class*="Card"]:hover { transform: translateY(-3px); }
+
+/* Andar ke chhote boxes (Rate / OT Rate / Joined / WhatsApp wale) */
+html[data-theme="classic"] [class*="card"] [class*="rounded-xl"],
+html[data-theme="classic"] [class*="card"] [class*="rounded-lg"],
+html[data-theme="classic"] [class*="Card"] [class*="rounded-xl"],
+html[data-theme="classic"] [class*="Card"] [class*="rounded-lg"] {
+  background: rgba(255,255,255,.04) !important;
+  border: 1px solid var(--c-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+
+/* ---------- Tailwind light-colour overrides ---------- */
+html[data-theme="classic"] [class*="bg-white"],
+html[data-theme="classic"] [class*="bg-gray-"],
+html[data-theme="classic"] [class*="bg-slate-"],
+html[data-theme="classic"] [class*="bg-zinc-"],
+html[data-theme="classic"] [class*="bg-neutral-"] { background-color: var(--c-glass2) !important; }
+html[data-theme="classic"] [class*="border-gray-"],
+html[data-theme="classic"] [class*="border-slate-"],
+html[data-theme="classic"] [class*="border-white"] { border-color: var(--c-border) !important; }
+
+/* Tinted badges / inventory boxes: dark translucent tint */
+html[data-theme="classic"] [class*="bg-green-"], html[data-theme="classic"] [class*="bg-emerald-"], html[data-theme="classic"] [class*="bg-teal-"] { background-color: rgba(52,211,153,.14) !important; }
+html[data-theme="classic"] [class*="bg-blue-"],  html[data-theme="classic"] [class*="bg-sky-"],     html[data-theme="classic"] [class*="bg-indigo-"] { background-color: rgba(77,163,255,.14) !important; }
+html[data-theme="classic"] [class*="bg-red-"],   html[data-theme="classic"] [class*="bg-rose-"],    html[data-theme="classic"] [class*="bg-pink-"]   { background-color: rgba(248,113,113,.14) !important; }
+html[data-theme="classic"] [class*="bg-orange-"],html[data-theme="classic"] [class*="bg-amber-"],   html[data-theme="classic"] [class*="bg-yellow-"] { background-color: rgba(245,166,35,.14) !important; }
+
+/* ---------- Text ---------- */
+html[data-theme="classic"] h1, html[data-theme="classic"] h2,
+html[data-theme="classic"] h3, html[data-theme="classic"] h4 { color: var(--c-text) !important; font-weight: 600; background: transparent !important; }
+html[data-theme="classic"] p, html[data-theme="classic"] label, html[data-theme="classic"] small,
+html[data-theme="classic"] td, html[data-theme="classic"] th, html[data-theme="classic"] span,
+html[data-theme="classic"] [class*="text-gray-"], html[data-theme="classic"] [class*="text-slate-"],
+html[data-theme="classic"] [class*="text-zinc-"], html[data-theme="classic"] [class*="text-neutral-"] { color: var(--c-text2); }
+html[data-theme="classic"] [class*="text-gray-9"], html[data-theme="classic"] [class*="text-gray-8"],
+html[data-theme="classic"] [class*="text-slate-9"], html[data-theme="classic"] [class*="text-slate-8"],
+html[data-theme="classic"] [class*="font-bold"], html[data-theme="classic"] [class*="font-semibold"] { color: var(--c-text); }
+html[data-theme="classic"] [class*="text-green-"], html[data-theme="classic"] [class*="text-emerald-"], html[data-theme="classic"] [class*="text-teal-"] { color: var(--c-green) !important; }
+html[data-theme="classic"] [class*="text-blue-"],  html[data-theme="classic"] [class*="text-sky-"] { color: var(--c-blue) !important; }
+html[data-theme="classic"] [class*="text-red-"],   html[data-theme="classic"] [class*="text-rose-"] { color: var(--c-red) !important; }
+html[data-theme="classic"] [class*="text-orange-"],html[data-theme="classic"] [class*="text-amber-"], html[data-theme="classic"] [class*="text-yellow-"] { color: var(--c-gold2) !important; }
+html[data-theme="classic"] a { color: var(--c-gold); }
+html[data-theme="classic"] img { color: var(--c-text2); } /* broken image ka alt text dikhe */
+
+/* ---------- Sidebar ---------- */
+html[data-theme="classic"] aside a,
+html[data-theme="classic"] aside button { color: var(--c-text2); border-radius: 16px; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+html[data-theme="classic"] aside a:hover { background: var(--c-glass2) !important; color: var(--c-text); }
+html[data-theme="classic"] aside .active,
+html[data-theme="classic"] aside [aria-current="page"],
+html[data-theme="classic"] aside [class*="active"] {
+  color: var(--c-gold2) !important;
+  background: rgba(245,166,35,.14) !important;
+  box-shadow: 0 0 18px rgba(245,166,35,.28) !important;
+}
+html[data-theme="classic"] aside .active *, html[data-theme="classic"] aside [aria-current="page"] * { color: var(--c-gold2) !important; }
+
+/* ---------- Buttons ---------- */
+html[data-theme="classic"] button,
+html[data-theme="classic"] [role="button"] {
+  border-radius: 999px;
+  color: var(--c-text);
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--c-border);
+  box-shadow: none;
+}
+/* Primary (Add Employee / Add Project / Export PDF / View Details) */
+html[data-theme="classic"] button[class*="orange"],
+html[data-theme="classic"] button[class*="amber"],
+html[data-theme="classic"] button[class*="primary"],
+html[data-theme="classic"] a[class*="orange"],
+html[data-theme="classic"] .btn-primary,
+html[data-theme="classic"] .cl-btn-gold {
+  background: rgba(245,166,35,.18) !important;
+  color: var(--c-gold2) !important;
+  border: 1px solid rgba(245,166,35,.55) !important;
+  box-shadow: 0 0 16px rgba(245,166,35,.25) !important;
+}
+html[data-theme="classic"] button:hover { background: var(--c-glass2); }
+
+/* ---------- Inputs / selects / search ---------- */
+html[data-theme="classic"] input,
+html[data-theme="classic"] select,
+html[data-theme="classic"] textarea {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid var(--c-border) !important;
+  color: var(--c-text) !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+}
+html[data-theme="classic"] input::placeholder { color: var(--c-text2); }
+html[data-theme="classic"] input:focus, html[data-theme="classic"] select:focus {
+  outline: none; border-color: var(--c-gold) !important; box-shadow: 0 0 0 3px rgba(245,166,35,.18) !important;
+}
+html[data-theme="classic"] option { background: var(--c-bg2); color: var(--c-text); }
+
+/* ---------- Tables (Attendance etc.) ---------- */
+html[data-theme="classic"] table { border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: var(--c-radius); }
+html[data-theme="classic"] thead, html[data-theme="classic"] thead th { background: rgba(255,255,255,.06) !important; color: var(--c-text2); }
+html[data-theme="classic"] tbody tr { border-color: var(--c-border) !important; }
+html[data-theme="classic"] tbody tr:hover { background: rgba(245,166,35,.06) !important; }
+html[data-theme="classic"] td, html[data-theme="classic"] th { border-color: var(--c-border) !important; }
+
+/* ---------- Dashboard stat cards (card par class lagayen) ---------- */
+html[data-theme="classic"] .cl-glow-blue  { box-shadow: 0 -2px 0 -1px var(--c-blue),  0 2px 0 -1px var(--c-blue),  0 0 28px rgba(77,163,255,.25) !important; }
+html[data-theme="classic"] .cl-glow-gold  { box-shadow: 0 -2px 0 -1px var(--c-gold),  0 2px 0 -1px var(--c-gold),  0 0 28px rgba(245,166,35,.25) !important; }
+html[data-theme="classic"] .cl-glow-green { box-shadow: 0 -2px 0 -1px var(--c-green), 0 2px 0 -1px var(--c-green), 0 0 28px rgba(52,211,153,.25) !important; }
+html[data-theme="classic"] .cl-num-blue  { color: var(--c-blue) !important;  font-weight: 700; }
+html[data-theme="classic"] .cl-num-gold  { color: var(--c-gold2) !important; font-weight: 700; }
+html[data-theme="classic"] .cl-num-green { color: var(--c-green) !important; font-weight: 700; }
+
+/* ---------- Project cards: image ke upar halka dark overlay ---------- */
+html[data-theme="classic"] [class*="card"] img,
+html[data-theme="classic"] [class*="Card"] img { filter: brightness(.92) saturate(1.05); }
+
+/* ---------- Mobile bottom nav ---------- */
+html[data-theme="classic"] .cl-bottom-nav {
+  position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 50;
+  display: flex; justify-content: space-around; padding: 12px 8px; border-radius: 999px;
+}
+html[data-theme="classic"] .cl-bottom-nav .active { color: var(--c-gold2); border-bottom: 2px solid var(--c-gold2); }
+
+/* ---------- Scrollbar ---------- */
+html[data-theme="classic"] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-theme="classic"] ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 8px; }
+/* ===== Classic Theme Colorful Dashboard Cards (3D Clay untouched) ===== */
+
+/* Card 2: Active Projects (Teal / Cyan) */
+html[data-theme="classic"] main a[href*="projects"] {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(45, 212, 191, 0.24), transparent 70%),
+    linear-gradient(145deg, rgba(13, 148, 136, 0.26), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(45, 212, 191, 0.34) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(20, 184, 166, 0.16) !important;
+}
+
+/* Card 3: Payments Month (Emerald Green) */
+html[data-theme="classic"] main a[href*="payments"] {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(52, 211, 153, 0.24), transparent 70%),
+    linear-gradient(145deg, rgba(5, 150, 105, 0.26), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(16, 185, 129, 0.16) !important;
+}
+
+/* Card 4: Expenses Month (Warm Amber / Orange) */
+html[data-theme="classic"] main a[href*="expenses"] {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(251, 191, 36, 0.25), transparent 70%),
+    linear-gradient(145deg, rgba(217, 119, 6, 0.27), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(245, 158, 11, 0.16) !important;
+}
+
+/* Card 5: Inventory Items (Royal Purple) */
+html[data-theme="classic"] main a[href*="inventory"] {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(167, 139, 250, 0.25), transparent 70%),
+    linear-gradient(145deg, rgba(109, 40, 217, 0.27), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(139, 92, 246, 0.16) !important;
+}
+
+/* Card 6: Today Present (Sky Blue) */
+html[data-theme="classic"] main a[href*="attendance"] {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(56, 189, 248, 0.24), transparent 70%),
+    linear-gradient(145deg, rgba(2, 132, 199, 0.26), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(56, 189, 248, 0.34) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(14, 165, 233, 0.16) !important;
+}
+
+/* Card 7 & 8: Remaining Dashboard Stat Cards (Lime / Rose) */
+html[data-theme="classic"] main .grid > div:nth-child(7),
+html[data-theme="classic"] main [class*="grid"] > div:nth-child(7) {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(163, 230, 53, 0.22), transparent 70%),
+    linear-gradient(145deg, rgba(77, 124, 15, 0.25), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(163, 230, 53, 0.32) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(132, 204, 22, 0.15) !important;
+}
+
+html[data-theme="classic"] main .grid > div:nth-child(8),
+html[data-theme="classic"] main [class*="grid"] > div:nth-child(8) {
+  background:
+    radial-gradient(280px 150px at 85% 15%, rgba(251, 113, 133, 0.24), transparent 70%),
+    linear-gradient(145deg, rgba(190, 18, 60, 0.26), rgba(11, 18, 32, 0.88)) !important;
+  border-color: rgba(251, 113, 133, 0.34) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 24px rgba(244, 63, 94, 0.16) !important;
+}

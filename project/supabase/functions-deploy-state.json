@@ -1,0 +1,17 @@
+{
+  "projectId": "72320393",
+  "functions": {
+    "extract-expiry-date": {
+      "hasChanged": false,
+      "hash": "326e4f4e652d17b8a86577537b851b202ce4f2baa8a7e48876b04c4c970fa707"
+    },
+    "r2-media": {
+      "hasChanged": false,
+      "hash": "c83371acdefac54984a84f54fbdcf44ab0267228ae0d4bb6e744e314a9abd062"
+    },
+    "scan-bill": {
+      "hasChanged": false,
+      "hash": "2ab44334d2a170c129522b92df47e011ec4e7db00b528ecddb2da088df1efe92"
+    }
+  }
+}
